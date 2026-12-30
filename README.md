@@ -14,7 +14,7 @@ Anything already installed is skipped. Run `devboxsetup list` to see what is mis
 | [Homebrew](https://brew.sh) | Package manager used to install most of the tools below |
 
 ### Apps (macOS only)
-Sublime Text, iTerm2, Ghostty, DBeaver, pgAdmin 4
+Sublime Text, iTerm2, Ghostty, DBeaver, pgAdmin 4, MesloLGS Nerd Font
 
 ### Shell and terminal
 | Tool | What it sets up |
@@ -24,9 +24,11 @@ Sublime Text, iTerm2, Ghostty, DBeaver, pgAdmin 4
 | Powerlevel10k | Prompt theme |
 | tmux | Terminal multiplexer |
 | TPM | tmux plugin manager, plus the plugins listed in `~/.tmux.conf` |
-| vim-plug | vim plugin manager |
+| vim | Editor |
+| vim-plug | vim plugin manager, plus the plugins listed in `~/.vimrc` |
 | bash-completion | Installed and added to `~/.bash_profile` |
 | direnv | Per-folder environment variables |
+| xclip, wl-clipboard | Linux only: clipboard support for tmux |
 | tree, jq | Directory listing and JSON processing |
 
 ### Git
@@ -52,7 +54,9 @@ git, git-flow, Git LFS (installed and enabled), GitHub CLI (`gh`)
 | GPG system services | Linux and WSL: masks the system ones so they don't conflict with Homebrew's GPG |
 
 ### Dotfiles
-chezmoi applies the settings for zsh, Powerlevel10k, git, tmux, vim and Ghostty from a dotfiles repository. The default one is private (see [Commands](#commands) to use your own or skip it). Its installer also adds vim, the MesloLGS Nerd Font (macOS) and clipboard tools (Linux).
+chezmoi applies settings for zsh, Powerlevel10k, git, tmux, vim and Ghostty. They are built into the program, so no extra download or account is needed. It asks for your name and git email the first time.
+
+**These replace your own config files** (such as `~/.zshrc`, `~/.gitconfig`, `~/.tmux.conf` and `~/.vimrc`). The old versions are saved in `~/.dotfiles-backup/<date>/`. To keep your files as they are, pass `--skip dotfiles`.
 
 ## Quick install
 Run this in a terminal on any supported system. It only downloads: it picks the right file for your machine, checks it and saves it as `~/.local/bin/devboxsetup`. Nothing is set up yet.
@@ -120,8 +124,10 @@ If you used the quick install, use `~/.local/bin/devboxsetup`, or add `~/.local/
 | `devboxsetup setup --only jq,tmux` | Runs only these steps. |
 | `devboxsetup setup --skip firebase` | Runs everything except these steps. |
 | `devboxsetup list` | Shows every step and whether it is done. |
+| `devboxsetup dotfiles` | Applies only the settings. |
+| `devboxsetup help` | Lists every command and flag. |
 | `devboxsetup update` | Replaces the program with the latest release. |
 
 Run setup as your normal user, not with `sudo`. It asks for your password when it needs it.
 
-The `dotfiles` step clones a private repository by default. To use your own, pass `--dotfiles-repo <git URL>`; it must contain `scripts/install.sh`. To leave it out, pass `--skip dotfiles`.
+To use your own settings instead of the built-in ones, pass `--dotfiles-repo <git URL>`; the repo must contain `scripts/install.sh`. To leave settings alone, pass `--skip dotfiles`.
