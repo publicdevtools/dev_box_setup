@@ -3,6 +3,57 @@
 
 Supported: macOS, Debian/Ubuntu, Fedora and WSL.
 
+## What it installs and configures
+Anything already installed is skipped. Run `devboxsetup list` to see what is missing on your machine.
+
+### Base system
+| Tool | Notes |
+|---|---|
+| Xcode command line tools | macOS only |
+| Build tools, curl, git, zsh, unzip | Linux and WSL only, using apt or dnf |
+| [Homebrew](https://brew.sh) | Package manager used to install most of the tools below |
+
+### Apps (macOS only)
+Sublime Text, iTerm2, Ghostty, DBeaver, pgAdmin 4
+
+### Shell and terminal
+| Tool | What it sets up |
+|---|---|
+| zsh | Newer version on macOS; made the login shell on Linux and WSL |
+| Oh My Zsh | zsh framework |
+| Powerlevel10k | Prompt theme |
+| tmux | Terminal multiplexer |
+| TPM | tmux plugin manager, plus the plugins listed in `~/.tmux.conf` |
+| vim-plug | vim plugin manager |
+| bash-completion | Installed and added to `~/.bash_profile` |
+| direnv | Per-folder environment variables |
+| tree, jq | Directory listing and JSON processing |
+
+### Git
+git, git-flow, Git LFS (installed and enabled), GitHub CLI (`gh`)
+
+### Languages and development
+| Tool | What it sets up |
+|---|---|
+| Go | |
+| Air | Live reload for Go projects |
+| Node.js | |
+| PostgreSQL 17 | Installed and started as a service (WSL needs systemd enabled) |
+| dbmate | Database migrations |
+| Firebase CLI | Includes the local emulator |
+
+### Security and secrets
+| Tool | What it sets up |
+|---|---|
+| OpenSSH | Full version, needed for YubiKey (FIDO2) |
+| gopass | Password store; creates a GPG key if you don't have one |
+| pinentry | Passphrase prompt for GPG (`pinentry-mac` on macOS) |
+| gpg-agent | Caches the passphrase for 8 hours, up to 24 |
+| GPG system services | Linux and WSL: masks the system ones so they don't conflict with Homebrew's GPG |
+
+### Dotfiles
+chezmoi applies the settings for zsh, Powerlevel10k, git, tmux, vim and Ghostty from a dotfiles repository. The default one is private (see [Commands](#commands) to use your own or skip it). Its installer also adds vim, the MesloLGS Nerd Font (macOS) and clipboard tools (Linux).
+
 ## Quick install
 Run this in a terminal on any supported system. It picks the right download, checks it and installs it to `~/.local/bin`.
 
