@@ -55,18 +55,29 @@ git, git-flow, Git LFS (installed and enabled), GitHub CLI (`gh`)
 chezmoi applies the settings for zsh, Powerlevel10k, git, tmux, vim and Ghostty from a dotfiles repository. The default one is private (see [Commands](#commands) to use your own or skip it). Its installer also adds vim, the MesloLGS Nerd Font (macOS) and clipboard tools (Linux).
 
 ## Quick install
-Run this in a terminal on any supported system. It picks the right download, checks it and installs it to `~/.local/bin`.
+Run this in a terminal on any supported system. It only downloads: it picks the right file for your machine, checks it and saves it as `~/.local/bin/devboxsetup`. Nothing is set up yet.
 
 ```sh
 curl -fsSL https://github.com/publicdevtools/dev_box_setup/releases/latest/download/install.sh | sh
-~/.local/bin/devboxsetup setup
 ```
 
 Without curl (some fresh Linux installs):
 
 ```sh
 wget -qO- https://github.com/publicdevtools/dev_box_setup/releases/latest/download/install.sh | sh
+```
+
+## Run it
+When you're ready to set up the machine:
+
+```sh
 ~/.local/bin/devboxsetup setup
+```
+
+To see what it would do first, without changing anything:
+
+```sh
+~/.local/bin/devboxsetup setup --dry-run
 ```
 
 ## Manual download
